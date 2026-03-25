@@ -47,7 +47,7 @@ class Assignment1:
             t.join()
 
         print("Simulation finished.")
-        
+
     # Printer class
     class printerThread(threading.Thread):
         def __init__(self, printerID, outer):
@@ -84,6 +84,7 @@ class Assignment1:
                 self.machineSleep()
                 # Machine wakes up and sends a print request
                 # Write code here
+                self.printRequest(self.machineID)
 
         def machineSleep(self):
             sleepSeconds = random.randint(1, self.outer.MAX_MACHINE_SLEEP)
