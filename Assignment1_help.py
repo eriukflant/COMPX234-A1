@@ -27,10 +27,18 @@ class Assignment1:
     def startSimulation(self):
         # Create Machine and Printer threads
         # Write code here
-
+        for i in range(self.NUM_MACHINES):
+            t = self.machineThread(i, self)
+            self.mThreads.append(t)
+        for i in range(self.NUM_PRINTERS):
+            t = self.printerThread(i, self)
+            self.pThreads.append(t)
         # Start all the threads
         # Write code here
-
+        for t in self.mThreads:
+            t.start()
+        for t in self.pThreads:
+             t.start()
         # Let the simulation run for some time
         time.sleep(self.SIMULATION_TIME)
 
@@ -39,6 +47,8 @@ class Assignment1:
 
         # Wait until all printer threads finish by joining them
         # Write code here
+        for t in self.pThreads:
+            t.join()
 
         print("Simulation finished.")
         # We won't join machine threads as they may be in busy waiting.
